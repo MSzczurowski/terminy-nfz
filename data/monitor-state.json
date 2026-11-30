@@ -1,0 +1,17 @@
+{
+  "updatedAt": "2026-11-30T19:15:37.499Z",
+  "rules": {
+    "rule-endokrynolog-maz": {
+      "checkedAt": "2026-11-30T19:15:37.499Z",
+      "bestSortDays": 0,
+      "bestLabel": "Bez kolejki (0 dni)",
+      "bestProvider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ"
+    },
+    "rule-rezonans-maz": {
+      "checkedAt": "2026-11-30T19:15:37.499Z",
+      "bestSortDays": 0,
+      "bestLabel": "Bez kolejki (0 dni)",
+      "bestProvider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+    }
+  }
+}

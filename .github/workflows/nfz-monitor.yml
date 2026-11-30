@@ -1,0 +1,49 @@
+name: NFZ Terminy Monitor
+
+on:
+  schedule:
+    # Codziennie o 06:00 UTC (07:00 zimą / 08:00 latem w Polsce)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-nfz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Skonfiguruj Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sprawdź aktualne terminy w API NFZ
+        id: monitor
+        run: node scripts/nfz-monitor.mjs
+
+      - name: Zapisz raport i stan w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/monitor-state.json public/data/latest-report.json MONITOR_REPORT.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(nfz): aktualizacja raportu terminów"
+            git push
+          else
+            echo "Brak zmian do zapisania."
+          fi
+
+      - name: Otwórz GitHub Issue przy szybszym terminie
+        if: steps.monitor.outputs.has_alerts == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE_STR=$(date +%Y-%m-%d)
+          gh issue create \
+            --title "Alert NFZ ($DATE_STR): wykryto krótszy termin (${{ steps.monitor.outputs.alert_count }})" \
+            --body-file data/alert-body.md

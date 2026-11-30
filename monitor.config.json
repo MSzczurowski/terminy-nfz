@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-11-30T19:00:00.000Z",
+  "queries": [
+    {
+      "id": "rule-endokrynolog-maz",
+      "name": "Endokrynolog — Mazowieckie",
+      "benefit": "ŚWIADCZENIA Z ZAKRESU ENDOKRYNOLOGII",
+      "province": "07",
+      "locality": "",
+      "caseType": 1,
+      "benefitForChildren": false,
+      "maxDaysAlert": 30
+    },
+    {
+      "id": "rule-rezonans-maz",
+      "name": "Rezonans magnetyczny — Mazowieckie",
+      "benefit": "REZONANS MAGNETYCZNY",
+      "province": "07",
+      "locality": "",
+      "caseType": 1,
+      "benefitForChildren": false,
+      "maxDaysAlert": 21
+    }
+  ]
+}
