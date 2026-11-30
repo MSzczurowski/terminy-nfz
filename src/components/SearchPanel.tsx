@@ -167,21 +167,61 @@ export function SearchPanel({
               </div>
             </div>
 
-            <label className="switch-row" htmlFor="search-children">
-              <input
-                id="search-children"
-                type="checkbox"
-                className="switch-input"
-                checked={params.benefitForChildren}
-                onChange={(e) =>
-                  onChangeParams({ ...params, benefitForChildren: e.target.checked })
-                }
-              />
-              <span className="switch-track" aria-hidden="true" />
-              <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
-                Tylko świadczenia dla dzieci
+            <div className="field">
+              <span className="field-label" id="patient-group-label">
+                Grupa wiekowa
               </span>
-            </label>
+              <div className="segmented" role="radiogroup" aria-labelledby="patient-group-label">
+                <button
+                  type="button"
+                  id="group-adults-btn"
+                  role="radio"
+                  aria-checked={params.patientGroup === 'adults'}
+                  className={`segmented-btn ${params.patientGroup === 'adults' ? 'is-active' : ''}`}
+                  onClick={() =>
+                    onChangeParams({
+                      ...params,
+                      patientGroup: 'adults',
+                      benefitForChildren: false,
+                    })
+                  }
+                >
+                  Dla dorosłych
+                </button>
+                <button
+                  type="button"
+                  id="group-children-btn"
+                  role="radio"
+                  aria-checked={params.patientGroup === 'children'}
+                  className={`segmented-btn ${params.patientGroup === 'children' ? 'is-active' : ''}`}
+                  onClick={() =>
+                    onChangeParams({
+                      ...params,
+                      patientGroup: 'children',
+                      benefitForChildren: true,
+                    })
+                  }
+                >
+                  Dla dzieci
+                </button>
+                <button
+                  type="button"
+                  id="group-all-btn"
+                  role="radio"
+                  aria-checked={params.patientGroup === 'all'}
+                  className={`segmented-btn ${params.patientGroup === 'all' ? 'is-active' : ''}`}
+                  onClick={() =>
+                    onChangeParams({
+                      ...params,
+                      patientGroup: 'all',
+                      benefitForChildren: false,
+                    })
+                  }
+                >
+                  Wszyscy
+                </button>
+              </div>
+            </div>
 
             <button
               type="button"

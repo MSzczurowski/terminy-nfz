@@ -42,6 +42,7 @@ import {
   formatPolishDateTime,
   haversineKm,
   POPULAR_BENEFITS,
+  resolvePatientGroup,
   titleCaseMedical,
 } from './utils/formatters';
 
@@ -50,10 +51,22 @@ const DEFAULT_SEARCH: SearchParams = {
   province: '07',
   locality: '',
   caseType: 1,
+  patientGroup: 'adults',
   benefitForChildren: false,
   provider: '',
   street: '',
 };
+
+function pickPrimaryQueueItem(items: QueueItem[]): QueueItem | null {
+  if (items.length === 0) return null;
+  const reliable = items.find((item) => {
+    const wait = computeWaitInfo(item);
+    return !wait.isUnreliableZero && wait.sortDays < 999999;
+  });
+  if (reliable) return reliable;
+  const nonUnreliable = items.find((item) => !computeWaitInfo(item).isUnreliableZero);
+  return nonUnreliable ?? items[0] ?? null;
+}
 
 const DEFAULT_CHECKLIST: ChecklistState = {
   checkedIds: [],
@@ -106,7 +119,7 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [sortBy, setSortBy] = useState<SortOption>('wait_asc');
+  const [sortBy, setSortBy] = useState<SortOption>('nfz_order');
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [drawerItem, setDrawerItem] = useState<QueueItem | null>(null);
@@ -143,11 +156,13 @@ export function App() {
     try {
       const response = await fetchQueues(searchParams, targetPage, 25, controller.signal);
       if (controller.signal.aborted) return;
-      setResults(response.data ?? []);
+      const items = response.data ?? [];
+      setResults(items);
       setTotalCount(response.meta?.count ?? 0);
       setPage(response.meta?.page ?? targetPage);
       setLastApiUpdate(response.meta?.['date-modified'] ?? new Date().toISOString());
-      setSelectedId(response.data?.[0]?.id ?? null);
+      const firstRegular = items.find((item) => !computeWaitInfo(item).isUnreliableZero);
+      setSelectedId(firstRegular?.id ?? items[0]?.id ?? null);
     } catch (err) {
       if (controller.signal.aborted) return;
       const msg =
@@ -170,11 +185,13 @@ export function App() {
     fetchQueues(params, 1, 25, controller.signal)
       .then((response) => {
         if (controller.signal.aborted) return;
-        setResults(response.data ?? []);
+        const items = response.data ?? [];
+        setResults(items);
         setTotalCount(response.meta?.count ?? 0);
         setPage(response.meta?.page ?? 1);
         setLastApiUpdate(response.meta?.['date-modified'] ?? new Date().toISOString());
-        setSelectedId(response.data?.[0]?.id ?? null);
+        const firstRegular = items.find((item) => !computeWaitInfo(item).isUnreliableZero);
+        setSelectedId(firstRegular?.id ?? items[0]?.id ?? null);
       })
       .catch((err) => {
         if (controller.signal.aborted) return;
@@ -217,6 +234,22 @@ export function App() {
   }, [results, userLocation]);
 
   const sortedResults = useMemo(() => {
+    // Domyślnie zachowujemy kolejność z serwera NFZ (dzięki czemu placówki bez publicznej
+    // statystyki nie spadają na sam dół), przesuwając na koniec jedynie mylące rekordy „0 dni”
+    // przy niepustej kolejce oczekujących.
+    if (sortBy === 'nfz_order') {
+      const regular: QueueItem[] = [];
+      const unreliableZeros: QueueItem[] = [];
+      for (const item of results) {
+        if (computeWaitInfo(item).isUnreliableZero) {
+          unreliableZeros.push(item);
+        } else {
+          regular.push(item);
+        }
+      }
+      return [...regular, ...unreliableZeros];
+    }
+
     const copy = [...results];
     copy.sort((a, b) => {
       if (sortBy === 'distance_asc') {
@@ -232,7 +265,10 @@ export function App() {
       if (sortBy === 'provider_asc') {
         return a.attributes.provider.localeCompare(b.attributes.provider, 'pl');
       }
-      return computeWaitInfo(a).sortDays - computeWaitInfo(b).sortDays;
+      const waitA = computeWaitInfo(a);
+      const waitB = computeWaitInfo(b);
+      if (waitA.sortDays !== waitB.sortDays) return waitA.sortDays - waitB.sortDays;
+      return Number(Boolean(waitA.isUnreliableZero)) - Number(Boolean(waitB.isUnreliableZero));
     });
     return copy;
   }, [results, sortBy, distanceById]);
@@ -270,7 +306,7 @@ export function App() {
 
   const handleClearLocation = () => {
     setUserLocation(null);
-    if (sortBy === 'distance_asc') setSortBy('wait_asc');
+    if (sortBy === 'distance_asc') setSortBy('nfz_order');
     showToast('Wyłączono sortowanie po odległości.');
   };
 
@@ -294,7 +330,7 @@ export function App() {
       return;
     }
 
-    const bestItem = results[0] ?? null;
+    const bestItem = pickPrimaryQueueItem(results);
     const bestWait = bestItem ? computeWaitInfo(bestItem) : null;
     const snapshot = bestItem
       ? {
@@ -393,7 +429,7 @@ export function App() {
       for (const watch of watchedSearches) {
         try {
           const res = await fetchQueues(watch.params, 1, 10);
-          const bestItem = res.data[0] ?? null;
+          const bestItem = pickPrimaryQueueItem(res.data);
           const bestWait = bestItem ? computeWaitInfo(bestItem) : null;
           const currentDays =
             bestWait && bestWait.sortDays < 999999 ? bestWait.sortDays : null;
@@ -624,7 +660,8 @@ export function App() {
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                 >
-                  <option value="wait_asc">Sortuj: Najkrótszy termin</option>
+                  <option value="nfz_order">Sortuj: Kolejność NFZ (domyślna)</option>
+                  <option value="wait_asc">Sortuj: Najkrótszy raportowany czas</option>
                   {userLocation && (
                     <option value="distance_asc">Sortuj: Najbliżej mnie (km)</option>
                   )}
@@ -685,26 +722,46 @@ export function App() {
                 </span>
                 <h2>Brak placówek dla tych kryteriów</h2>
                 <p>
-                  Spróbuj wybrać świadczenie z podpowiedzi słownika NFZ, rozszerzyć obszar do
-                  całego województwa albo usunąć dodatkowe filtry.
+                  Spróbuj wybrać świadczenie z podpowiedzi słownika NFZ, zmienić grupę wiekową,
+                  rozszerzyć obszar do całego województwa albo usunąć dodatkowe filtry.
                 </p>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => {
-                    const reset: SearchParams = {
-                      ...params,
-                      locality: '',
-                      provider: '',
-                      street: '',
-                      benefitForChildren: false,
-                    };
-                    setParams(reset);
-                    runSearch(reset, 1);
-                  }}
-                >
-                  Rozszerz wyszukiwanie na województwo
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
+                  {params.patientGroup === 'adults' && (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => {
+                        const next: SearchParams = {
+                          ...params,
+                          patientGroup: 'all',
+                          benefitForChildren: false,
+                        };
+                        setParams(next);
+                        runSearch(next, 1);
+                      }}
+                    >
+                      Pokaż też świadczenia dla dzieci
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => {
+                      const reset: SearchParams = {
+                        ...params,
+                        locality: '',
+                        provider: '',
+                        street: '',
+                        patientGroup: 'all',
+                        benefitForChildren: false,
+                      };
+                      setParams(reset);
+                      runSearch(reset, 1);
+                    }}
+                  >
+                    Rozszerz wyszukiwanie na województwo
+                  </button>
+                </div>
               </div>
             ) : (
               <>
@@ -792,9 +849,15 @@ export function App() {
             checkingAll={checkingWatchlist}
             onCheckAll={handleCheckAllWatchlist}
             onRunWatchedSearch={(p) => {
-              setParams(p);
+              const group = resolvePatientGroup(p);
+              const normalized: SearchParams = {
+                ...p,
+                patientGroup: group,
+                benefitForChildren: group === 'children',
+              };
+              setParams(normalized);
               setActiveTab('search');
-              runSearch(p, 1);
+              runSearch(normalized, 1);
             }}
             onRemoveWatchedSearch={(id) => {
               setWatchedSearches((prev) => prev.filter((w) => w.id !== id));

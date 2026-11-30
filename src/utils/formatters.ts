@@ -1,4 +1,4 @@
-import type { BookingEntry, QueueItem, SearchParams, WaitInfo } from '../types/nfz';
+import type { BookingEntry, PatientGroup, QueueItem, SearchParams, WaitInfo } from '../types/nfz';
 
 export const PROVINCES: ReadonlyArray<{ code: string; name: string }> = [
   { code: '', name: 'Cała Polska' },
@@ -121,8 +121,32 @@ export function computeWaitInfo(item: QueueItem): WaitInfo {
   }
 
   if (averageDays !== null && averageDays !== undefined) {
-    const tone = averageDays <= 30 ? 'fast' : averageDays <= 90 ? 'moderate' : 'long';
     const monthLabel = formatMonthUpdate(providerData?.update ?? computedData?.update ?? null);
+
+    // NFZ zwraca average-period = 0 również wtedy, gdy w danym miesiącu nikogo nie skreślono
+    // z kolejki mimo dziesiątek/setek osób oczekujących — nie jest to „brak kolejki”.
+    if (averageDays === 0 && awaiting !== null && awaiting > 0) {
+      const secondaryLabel =
+        removed === 0
+          ? `NFZ podaje 0 dni przy ${awaiting} os. w kolejce (0 skreśleń${monthLabel ? ` · ${monthLabel}` : ''})`
+          : `NFZ podaje 0 dni mimo ${awaiting} os. w kolejce${monthLabel ? ` · raport ${monthLabel}` : ''}`;
+
+      return {
+        tone: 'unknown',
+        primaryLabel: 'Brak danych o czasie',
+        secondaryLabel,
+        sortDays: 999999,
+        source: 'none',
+        isUnreliableZero: true,
+        exactDate: null,
+        averageDays,
+        awaiting,
+        removed,
+        updatedAt: providerData?.update ?? computedData?.update ?? null,
+      };
+    }
+
+    const tone = averageDays <= 30 ? 'fast' : averageDays <= 90 ? 'moderate' : 'long';
     const primaryLabel =
       averageDays === 0
         ? 'Bez kolejki (0 dni)'
@@ -137,6 +161,7 @@ export function computeWaitInfo(item: QueueItem): WaitInfo {
       secondaryLabel,
       sortDays: averageDays,
       source: 'average-period',
+      isUnreliableZero: false,
       exactDate: null,
       averageDays,
       awaiting,
@@ -148,15 +173,29 @@ export function computeWaitInfo(item: QueueItem): WaitInfo {
   return {
     tone: 'unknown',
     primaryLabel: 'Zapytaj telefonicznie',
-    secondaryLabel: 'Placówka nie przekazała daty ani średniego czasu do NFZ',
+    secondaryLabel: 'Placówka bez publicznej statystyki w API NFZ — pozycja wg kolejności NFZ',
     sortDays: 999999,
     source: 'none',
+    isUnreliableZero: false,
     exactDate: null,
     averageDays: null,
     awaiting,
     removed,
     updatedAt: providerData?.update ?? null,
   };
+}
+
+export function resolvePatientGroup(
+  params: Pick<SearchParams, 'benefitForChildren'> & { patientGroup?: PatientGroup }
+): PatientGroup {
+  if (
+    params.patientGroup === 'adults' ||
+    params.patientGroup === 'children' ||
+    params.patientGroup === 'all'
+  ) {
+    return params.patientGroup;
+  }
+  return params.benefitForChildren ? 'children' : 'adults';
 }
 
 export function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -206,7 +245,10 @@ export function buildSearchLabel(params: SearchParams): string {
     parts.push('Cała Polska');
   }
   parts.push(params.caseType === 2 ? 'pilny' : 'stabilny');
-  if (params.benefitForChildren) parts.push('dla dzieci');
+  const group = resolvePatientGroup(params);
+  if (group === 'children') parts.push('dla dzieci');
+  else if (group === 'adults') parts.push('dla dorosłych');
+  else parts.push('wszyscy');
   return parts.join(' · ');
 }
 
@@ -217,7 +259,9 @@ export function encodeSearchToUrl(params: SearchParams): string {
   if (params.province) sp.set('province', params.province);
   if (params.locality) sp.set('locality', params.locality);
   sp.set('case', String(params.caseType));
-  if (params.benefitForChildren) sp.set('children', '1');
+  const group = resolvePatientGroup(params);
+  if (group !== 'adults') sp.set('group', group);
+  if (group === 'children') sp.set('children', '1');
   if (params.provider) sp.set('provider', params.provider);
   if (params.street) sp.set('street', params.street);
   url.search = sp.toString();
@@ -228,12 +272,20 @@ export function decodeSearchFromUrl(): Partial<SearchParams> | null {
   const sp = new URLSearchParams(window.location.search);
   if (!sp.toString()) return null;
   const caseVal = sp.get('case') === '2' ? 2 : 1;
+  const rawGroup = sp.get('group');
+  const patientGroup: PatientGroup =
+    rawGroup === 'adults' || rawGroup === 'children' || rawGroup === 'all'
+      ? rawGroup
+      : sp.get('children') === '1'
+        ? 'children'
+        : 'adults';
   return {
     benefit: sp.get('benefit') ?? '',
     province: sp.get('province') ?? '',
     locality: sp.get('locality') ?? '',
     caseType: caseVal,
-    benefitForChildren: sp.get('children') === '1',
+    patientGroup,
+    benefitForChildren: patientGroup === 'children',
     provider: sp.get('provider') ?? '',
     street: sp.get('street') ?? '',
   };

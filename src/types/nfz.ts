@@ -95,17 +95,25 @@ export interface DictionaryResponse {
   data: string[];
 }
 
+export type PatientGroup = 'adults' | 'children' | 'all';
+
 export interface SearchParams {
   benefit: string;
   province: string; // '' = cała Polska, lub '01'-'16'
   locality: string;
   caseType: CaseType;
+  patientGroup: PatientGroup;
   benefitForChildren: boolean;
   provider: string;
   street: string;
 }
 
-export type SortOption = 'wait_asc' | 'distance_asc' | 'awaiting_asc' | 'provider_asc';
+export type SortOption =
+  | 'nfz_order'
+  | 'wait_asc'
+  | 'distance_asc'
+  | 'awaiting_asc'
+  | 'provider_asc';
 export type ViewMode = 'split' | 'list' | 'map';
 export type AppTab = 'search' | 'watchlist' | 'assistant' | 'alerts';
 export type ThemePreference = 'system' | 'light' | 'dark';
@@ -124,6 +132,7 @@ export interface WaitInfo {
   secondaryLabel: string;
   sortDays: number; // mniejsza wartość = szybciej, 999999 = brak danych
   source: 'exact-date' | 'average-period' | 'none';
+  isUnreliableZero?: boolean;
   exactDate: string | null;
   averageDays: number | null;
   awaiting: number | null;

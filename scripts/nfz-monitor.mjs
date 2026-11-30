@@ -30,6 +30,7 @@ function computeWait(item) {
   const providerData = attrs?.statistics?.['provider-data'] ?? null;
   const computedData = attrs?.statistics?.['computed-data'] ?? null;
   const avgDays = providerData?.['average-period'] ?? computedData?.['average-period'] ?? null;
+  const awaiting = providerData?.awaiting ?? null;
 
   if (exactDate) {
     const target = new Date(exactDate);
@@ -44,6 +45,12 @@ function computeWait(item) {
   }
 
   if (avgDays !== null && avgDays !== undefined) {
+    if (Number(avgDays) === 0 && awaiting !== null && awaiting > 0) {
+      return {
+        sortDays: null,
+        label: `Brak danych o czasie (${awaiting} os. w kolejce)`,
+      };
+    }
     return {
       sortDays: Number(avgDays),
       label: Number(avgDays) === 0 ? 'Bez kolejki (0 dni)' : `Śr. ok. ${avgDays} dni`,
@@ -59,7 +66,7 @@ function computeWait(item) {
 async function queryNfz(rule) {
   const qs = new URLSearchParams({
     page: '1',
-    limit: '10',
+    limit: '25',
     format: 'json',
     'api-version': API_VERSION,
     case: String(rule.caseType ?? 1),
@@ -67,7 +74,9 @@ async function queryNfz(rule) {
   if (rule.province) qs.set('province', rule.province);
   if (rule.benefit) qs.set('benefit', rule.benefit);
   if (rule.locality) qs.set('locality', rule.locality);
-  if (rule.benefitForChildren) qs.set('benefitForChildren', 'true');
+  if (rule.benefitForChildren || rule.patientGroup === 'children') {
+    qs.set('benefitForChildren', 'true');
+  }
 
   const res = await fetch(`${NFZ_BASE_URL}?${qs.toString()}`, {
     headers: {
@@ -79,7 +88,13 @@ async function queryNfz(rule) {
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} dla reguły "${rule.name}"`);
   }
-  return await res.json();
+  const payload = await res.json();
+  if (rule.patientGroup === 'adults' && Array.isArray(payload.data)) {
+    payload.data = payload.data.filter(
+      (item) => item?.attributes?.['benefits-for-children'] !== 'Y'
+    );
+  }
+  return payload;
 }
 
 async function readJsonSafe(filePath, fallback) {
