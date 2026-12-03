@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:14:11.569Z",
+  "generatedAt": "2026-12-03T06:15:40.403Z",
   "apiVersion": "1.3",
   "items": [
     {
@@ -15,12 +15,12 @@
       "bestProvider": "SPECJALISTYCZNE CENTRUM MEDYCZNE",
       "bestLocality": "MŁAWA",
       "bestPhone": "023654-98-98",
-      "previousBestSortDays": 0,
+      "previousBestSortDays": null,
       "deltaDays": null,
       "alertTriggered": false,
       "topClinics": [
         {
-          "id": "618d00c1-ba28-7609-e063-b4200a0aa270",
+          "id": "61b51b85-3577-0184-e063-b4200a0a145c",
           "provider": "SPECJALISTYCZNE CENTRUM MEDYCZNE",
           "place": "PORADANIA ENDORYNOLOGICZNA",
           "locality": "MŁAWA",
@@ -30,7 +30,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c1-cf92-7609-e063-b4200a0aa270",
+          "id": "61b51b85-4af9-0184-e063-b4200a0a145c",
           "provider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
           "place": "GABINET ENDOKRYNOLOGICZNY",
           "locality": "RADOM",
@@ -40,7 +40,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c5-00e0-7609-e063-b4200a0aa270",
+          "id": "61b51b88-7ae5-0184-e063-b4200a0a145c",
           "provider": "CENTRUM MEDYCZNE MEDICA SPÓŁKA Z O. O.",
           "place": "PORADNIA ENDOKRYNOLOGICZNA - CHEMIKÓW",
           "locality": "PŁOCK",
@@ -50,7 +50,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c1-7dfa-7609-e063-b4200a0aa270",
+          "id": "61b51b84-fb33-0184-e063-b4200a0a145c",
           "provider": "SAMODZIELNY PUBLICZNY  ZESPÓŁ ZAKŁADÓW OPIEKI ZDROWOTNEJ W LIPSKU",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "LIPSKO",
@@ -60,7 +60,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c1-72ba-7609-e063-b4200a0aa270",
+          "id": "61b51b84-ffb7-0184-e063-b4200a0a145c",
           "provider": "SAMODZIELNY PUBLICZNY ZESPÓŁ ZAKŁADÓW OPIEKI ZDROWOTNEJ W ZWOLENIU",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "ZWOLEŃ",
@@ -84,12 +84,12 @@
       "bestProvider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
       "bestLocality": "WARSZAWA BIAŁOŁĘKA",
       "bestPhone": "+48 22 880 90 80",
-      "previousBestSortDays": 0,
+      "previousBestSortDays": null,
       "deltaDays": null,
       "alertTriggered": false,
       "topClinics": [
         {
-          "id": "618d00c4-e3c0-7609-e063-b4200a0aa270",
+          "id": "61b51b88-62a1-0184-e063-b4200a0a145c",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO MODLIŃSKA 58",
           "locality": "WARSZAWA BIAŁOŁĘKA",
@@ -99,7 +99,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c1-c9de-7609-e063-b4200a0aa270",
+          "id": "61b51b85-4789-0184-e063-b4200a0a145c",
           "provider": "INSTYTUT GRUŹLICY I CHORÓB PŁUC",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO",
           "locality": "WARSZAWA WOLA",
@@ -109,7 +109,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c5-0596-7609-e063-b4200a0aa270",
+          "id": "61b51b88-81b7-0184-e063-b4200a0a145c",
           "provider": "SZPITAL CZERNIAKOWSKI SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO",
           "locality": "WARSZAWA MOKOTÓW",
@@ -119,7 +119,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c4-e8c2-7609-e063-b4200a0aa270",
+          "id": "61b51b88-67ad-0184-e063-b4200a0a145c",
           "provider": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z O.O.",
           "place": "REZONANS MAGNETYCZNY",
           "locality": "GRÓJEC",
@@ -129,7 +129,7 @@
           "sortDays": null
         },
         {
-          "id": "618d00c1-bc56-7609-e063-b4200a0aa270",
+          "id": "61b51b85-50b5-0184-e063-b4200a0a145c",
           "provider": "INSTYTUT \"POMNIK - CENTRUM ZDROWIA DZIECKA\"",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO",
           "locality": "WARSZAWA WAWER",

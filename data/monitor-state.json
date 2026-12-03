@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-02T01:14:11.569Z",
+  "updatedAt": "2026-12-03T06:15:40.403Z",
   "rules": {
     "rule-endokrynolog-maz": {
-      "checkedAt": "2026-12-02T01:14:11.569Z",
+      "checkedAt": "2026-12-03T06:15:40.403Z",
       "bestSortDays": null,
       "bestLabel": "Brak raportu czasu",
       "bestProvider": "SPECJALISTYCZNE CENTRUM MEDYCZNE"
     },
     "rule-rezonans-maz": {
-      "checkedAt": "2026-12-02T01:14:11.569Z",
+      "checkedAt": "2026-12-03T06:15:40.403Z",
       "bestSortDays": null,
       "bestLabel": "Brak raportu czasu",
       "bestProvider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
