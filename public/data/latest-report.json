@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:20:14.363Z",
+  "generatedAt": "2026-12-05T15:13:54.053Z",
   "apiVersion": "1.3",
   "items": [
     {
@@ -12,25 +12,15 @@
       "totalCount": 122,
       "bestSortDays": 0,
       "bestLabel": "Bez kolejki (0 dni)",
-      "bestProvider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
-      "bestLocality": "RADOM",
-      "bestPhone": "048-383-19-69",
-      "previousBestSortDays": null,
-      "deltaDays": null,
-      "alertTriggered": true,
+      "bestProvider": "SPECJALISTYCZNE CENTRUM MEDYCZNE",
+      "bestLocality": "MŁAWA",
+      "bestPhone": "023654-98-98",
+      "previousBestSortDays": 0,
+      "deltaDays": 0,
+      "alertTriggered": false,
       "topClinics": [
         {
-          "id": "61c93b42-2eda-2682-e063-b4200a0adc3a",
-          "provider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
-          "place": "GABINET ENDOKRYNOLOGICZNY",
-          "locality": "RADOM",
-          "address": "WYSOKA 12",
-          "phone": "048-383-19-69",
-          "waitLabel": "Bez kolejki (0 dni)",
-          "sortDays": 0
-        },
-        {
-          "id": "61c93b42-3fb8-2682-e063-b4200a0adc3a",
+          "id": "61dd68bd-4187-3342-e063-b4200a0a6db8",
           "provider": "SPECJALISTYCZNE CENTRUM MEDYCZNE",
           "place": "PORADANIA ENDORYNOLOGICZNA",
           "locality": "MŁAWA",
@@ -40,7 +30,17 @@
           "sortDays": 0
         },
         {
-          "id": "61c93b45-614a-2682-e063-b4200a0adc3a",
+          "id": "61dd68bd-58b5-3342-e063-b4200a0a6db8",
+          "provider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
+          "place": "GABINET ENDOKRYNOLOGICZNY",
+          "locality": "RADOM",
+          "address": "WYSOKA 12",
+          "phone": "048-383-19-69",
+          "waitLabel": "Bez kolejki (0 dni)",
+          "sortDays": 0
+        },
+        {
+          "id": "61dd68c0-8ab9-3342-e063-b4200a0a6db8",
           "provider": "CENTRUM MEDYCZNE MEDICA SPÓŁKA Z O. O.",
           "place": "PORADNIA ENDOKRYNOLOGICZNA - CHEMIKÓW",
           "locality": "PŁOCK",
@@ -50,7 +50,7 @@
           "sortDays": null
         },
         {
-          "id": "61c93b41-dd7a-2682-e063-b4200a0adc3a",
+          "id": "61dd68bd-0a07-3342-e063-b4200a0a6db8",
           "provider": "SAMODZIELNY PUBLICZNY ZESPÓŁ ZAKŁADÓW OPIEKI ZDROWOTNEJ W ZWOLENIU",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "ZWOLEŃ",
@@ -60,7 +60,7 @@
           "sortDays": 10
         },
         {
-          "id": "61c93b42-1fda-2682-e063-b4200a0adc3a",
+          "id": "61dd68bd-475f-3342-e063-b4200a0a6db8",
           "provider": "URSZULA STOPIŃSKA-GŁUSZAK NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ LECZNICA MEDYCZNA \"ALVIT\"",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "WARSZAWA ŻOLIBORZ",
@@ -84,12 +84,12 @@
       "bestProvider": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z O.O.",
       "bestLocality": "GRÓJEC",
       "bestPhone": null,
-      "previousBestSortDays": null,
-      "deltaDays": null,
-      "alertTriggered": true,
+      "previousBestSortDays": 0,
+      "deltaDays": 0,
+      "alertTriggered": false,
       "topClinics": [
         {
-          "id": "61c93b45-5d6e-2682-e063-b4200a0adc3a",
+          "id": "61dd68c0-6e03-3342-e063-b4200a0a6db8",
           "provider": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z O.O.",
           "place": "REZONANS MAGNETYCZNY",
           "locality": "GRÓJEC",
@@ -99,7 +99,7 @@
           "sortDays": 0
         },
         {
-          "id": "61c93b45-5810-2682-e063-b4200a0adc3a",
+          "id": "61dd68c0-68db-3342-e063-b4200a0a6db8",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO MODLIŃSKA 58",
           "locality": "WARSZAWA BIAŁOŁĘKA",
@@ -109,7 +109,7 @@
           "sortDays": null
         },
         {
-          "id": "61c93b44-be72-2682-e063-b4200a0adc3a",
+          "id": "61dd68bf-e38d-3342-e063-b4200a0a6db8",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, GOSZCZYŃSKIEGO 1",
           "locality": "WARSZAWA MOKOTÓW",
@@ -119,7 +119,7 @@
           "sortDays": null
         },
         {
-          "id": "61c93b44-f85e-2682-e063-b4200a0adc3a",
+          "id": "61dd68bf-fb09-3342-e063-b4200a0a6db8",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, PUŁAWSKA 455",
           "locality": "WARSZAWA",
@@ -129,7 +129,7 @@
           "sortDays": null
         },
         {
-          "id": "61c93b44-be74-2682-e063-b4200a0adc3a",
+          "id": "61dd68bf-e38f-3342-e063-b4200a0a6db8",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, 1 SIERPNIA",
           "locality": "WARSZAWA WŁOCHY",
