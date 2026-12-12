@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:53:10.518Z",
+  "generatedAt": "2026-12-12T21:34:53.160Z",
   "apiVersion": "1.3",
   "items": [
     {
@@ -20,7 +20,7 @@
       "alertTriggered": false,
       "topClinics": [
         {
-          "id": "62560185-b547-d1b3-e063-b4200a0af0d6",
+          "id": "626a3404-ae5b-49fd-e063-b4200a0acf68",
           "provider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
           "place": "GABINET ENDOKRYNOLOGICZNY",
           "locality": "RADOM",
@@ -30,7 +30,7 @@
           "sortDays": 0
         },
         {
-          "id": "62560185-c3d1-d1b3-e063-b4200a0af0d6",
+          "id": "626a3404-bce5-49fd-e063-b4200a0acf68",
           "provider": "SPECJALISTYCZNE CENTRUM MEDYCZNE",
           "place": "PORADANIA ENDORYNOLOGICZNA",
           "locality": "MŁAWA",
@@ -40,7 +40,7 @@
           "sortDays": 0
         },
         {
-          "id": "62560189-0f1f-d1b3-e063-b4200a0af0d6",
+          "id": "626a3407-ecfb-49fd-e063-b4200a0acf68",
           "provider": "CENTRUM MEDYCZNE MEDICA SPÓŁKA Z O. O.",
           "place": "PORADNIA ENDOKRYNOLOGICZNA - CHEMIKÓW",
           "locality": "PŁOCK",
@@ -50,7 +50,7 @@
           "sortDays": null
         },
         {
-          "id": "62560185-63db-d1b3-e063-b4200a0af0d6",
+          "id": "626a3404-5d27-49fd-e063-b4200a0acf68",
           "provider": "SAMODZIELNY PUBLICZNY ZESPÓŁ ZAKŁADÓW OPIEKI ZDROWOTNEJ W ZWOLENIU",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "ZWOLEŃ",
@@ -60,7 +60,7 @@
           "sortDays": 10
         },
         {
-          "id": "62560185-ca43-d1b3-e063-b4200a0af0d6",
+          "id": "626a3404-c4fb-49fd-e063-b4200a0acf68",
           "provider": "URSZULA STOPIŃSKA-GŁUSZAK NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ LECZNICA MEDYCZNA \"ALVIT\"",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "WARSZAWA ŻOLIBORZ",
@@ -89,7 +89,7 @@
       "alertTriggered": false,
       "topClinics": [
         {
-          "id": "62560188-d775-d1b3-e063-b4200a0af0d6",
+          "id": "626a3407-d551-49fd-e063-b4200a0acf68",
           "provider": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z O.O.",
           "place": "REZONANS MAGNETYCZNY",
           "locality": "GRÓJEC",
@@ -99,7 +99,7 @@
           "sortDays": 0
         },
         {
-          "id": "62560188-ee77-d1b3-e063-b4200a0af0d6",
+          "id": "626a3407-ceff-49fd-e063-b4200a0acf68",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO MODLIŃSKA 58",
           "locality": "WARSZAWA BIAŁOŁĘKA",
@@ -109,7 +109,7 @@
           "sortDays": null
         },
         {
-          "id": "62560188-6999-d1b3-e063-b4200a0af0d6",
+          "id": "626a3407-453d-49fd-e063-b4200a0acf68",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, GOSZCZYŃSKIEGO 1",
           "locality": "WARSZAWA MOKOTÓW",
@@ -119,7 +119,7 @@
           "sortDays": null
         },
         {
-          "id": "62560188-8179-d1b3-e063-b4200a0af0d6",
+          "id": "626a3407-7dcb-49fd-e063-b4200a0acf68",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, PUŁAWSKA 455",
           "locality": "WARSZAWA",
@@ -129,7 +129,7 @@
           "sortDays": null
         },
         {
-          "id": "62560188-699b-d1b3-e063-b4200a0af0d6",
+          "id": "626a3407-453f-49fd-e063-b4200a0acf68",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, 1 SIERPNIA",
           "locality": "WARSZAWA WŁOCHY",
