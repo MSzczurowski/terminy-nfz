@@ -1,6 +1,6 @@
 # Raport monitoringu terminów NFZ
 
-Ostatnia aktualizacja: **2026-12-16T16:42:02.336Z** (API NFZ v1.3)
+Ostatnia aktualizacja: **2026-12-17T12:23:25.833Z** (API NFZ v1.3)
 
 | Reguła | Najlepszy czas | Zmiana | Placówka | Miejscowość | Telefon | Liczba placówek |
 | --- | --- | --- | --- | --- | --- | ---: |
