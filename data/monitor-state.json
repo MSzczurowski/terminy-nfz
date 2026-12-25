@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-24T13:15:14.636Z",
+  "updatedAt": "2026-12-25T13:03:35.721Z",
   "rules": {
     "rule-endokrynolog-maz": {
-      "checkedAt": "2026-12-24T13:15:14.636Z",
+      "checkedAt": "2026-12-25T13:03:35.721Z",
       "bestSortDays": 0,
       "bestLabel": "Bez kolejki (0 dni)",
-      "bestProvider": "SPECJALISTYCZNE CENTRUM MEDYCZNE"
+      "bestProvider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ"
     },
     "rule-rezonans-maz": {
-      "checkedAt": "2026-12-24T13:15:14.636Z",
+      "checkedAt": "2026-12-25T13:03:35.721Z",
       "bestSortDays": 0,
       "bestLabel": "Bez kolejki (0 dni)",
       "bestProvider": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z O.O."
