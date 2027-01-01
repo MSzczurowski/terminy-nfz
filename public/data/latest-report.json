@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:54:06.532Z",
+  "generatedAt": "2027-01-01T14:30:20.190Z",
   "apiVersion": "1.3",
   "items": [
     {
@@ -10,64 +10,64 @@
       "locality": "",
       "caseType": 1,
       "totalCount": 122,
-      "bestSortDays": 0,
-      "bestLabel": "Bez kolejki (0 dni)",
+      "bestSortDays": null,
+      "bestLabel": "Brak raportu czasu",
       "bestProvider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
       "bestLocality": "RADOM",
       "bestPhone": "048-383-19-69",
       "previousBestSortDays": 0,
-      "deltaDays": 0,
+      "deltaDays": null,
       "alertTriggered": false,
       "topClinics": [
         {
-          "id": "63ee24e1-cba1-73f9-e063-b4200a0a0630",
+          "id": "63fc8e76-1bfd-23de-e063-b4200a0a2356",
           "provider": "S.C. \"GAMED\" GABINETY LEKARSKIE NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
           "place": "GABINET ENDOKRYNOLOGICZNY",
           "locality": "RADOM",
           "address": "WYSOKA 12",
           "phone": "048-383-19-69",
-          "waitLabel": "Bez kolejki (0 dni)",
-          "sortDays": 0
+          "waitLabel": "Brak raportu czasu",
+          "sortDays": null
         },
         {
-          "id": "63ee24e1-dc95-73f9-e063-b4200a0a0630",
+          "id": "63fc8e76-2e8d-23de-e063-b4200a0a2356",
           "provider": "SPECJALISTYCZNE CENTRUM MEDYCZNE",
           "place": "PORADANIA ENDORYNOLOGICZNA",
           "locality": "MŁAWA",
           "address": "ŻWIRKI 26",
           "phone": "023654-98-98",
-          "waitLabel": "Bez kolejki (0 dni)",
-          "sortDays": 0
+          "waitLabel": "Brak raportu czasu",
+          "sortDays": null
         },
         {
-          "id": "63ee24e5-1715-73f9-e063-b4200a0a0630",
+          "id": "63fc8e79-85cd-23de-e063-b4200a0a2356",
           "provider": "CENTRUM MEDYCZNE MEDICA SPÓŁKA Z O. O.",
           "place": "PORADNIA ENDOKRYNOLOGICZNA - CHEMIKÓW",
           "locality": "PŁOCK",
           "address": "CHEMIKÓW 7",
           "phone": "24 3647000",
-          "waitLabel": "Brak danych o czasie (82 os. w kolejce)",
+          "waitLabel": "Brak raportu czasu",
           "sortDays": null
         },
         {
-          "id": "63ee24e1-5e8f-73f9-e063-b4200a0a0630",
+          "id": "63fc8e75-af95-23de-e063-b4200a0a2356",
           "provider": "SAMODZIELNY PUBLICZNY ZESPÓŁ ZAKŁADÓW OPIEKI ZDROWOTNEJ W ZWOLENIU",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "ZWOLEŃ",
           "address": "AL.POKOJU 5",
           "phone": "486762037",
-          "waitLabel": "Śr. ok. 10 dni",
-          "sortDays": 10
+          "waitLabel": "Brak raportu czasu",
+          "sortDays": null
         },
         {
-          "id": "63ee24e1-e0a1-73f9-e063-b4200a0a0630",
+          "id": "63fc8e76-2bd7-23de-e063-b4200a0a2356",
           "provider": "URSZULA STOPIŃSKA-GŁUSZAK NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ LECZNICA MEDYCZNA \"ALVIT\"",
           "place": "PORADNIA ENDOKRYNOLOGICZNA",
           "locality": "WARSZAWA ŻOLIBORZ",
           "address": "SŁOWACKIEGO 5/13",
           "phone": "22 833-01-51",
-          "waitLabel": "Śr. ok. 11 dni",
-          "sortDays": 11
+          "waitLabel": "Brak raportu czasu",
+          "sortDays": null
         }
       ]
     },
@@ -79,63 +79,63 @@
       "locality": "",
       "caseType": 1,
       "totalCount": 85,
-      "bestSortDays": 0,
-      "bestLabel": "Bez kolejki (0 dni)",
+      "bestSortDays": null,
+      "bestLabel": "Brak raportu czasu",
       "bestProvider": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z O.O.",
       "bestLocality": "GRÓJEC",
       "bestPhone": null,
       "previousBestSortDays": 0,
-      "deltaDays": 0,
+      "deltaDays": null,
       "alertTriggered": false,
       "topClinics": [
         {
-          "id": "63ee24e5-0383-73f9-e063-b4200a0a0630",
+          "id": "63fc8e79-52cd-23de-e063-b4200a0a2356",
           "provider": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z O.O.",
           "place": "REZONANS MAGNETYCZNY",
           "locality": "GRÓJEC",
           "address": "PIOTRA SKARGI 10",
           "phone": null,
-          "waitLabel": "Bez kolejki (0 dni)",
-          "sortDays": 0
+          "waitLabel": "Brak raportu czasu",
+          "sortDays": null
         },
         {
-          "id": "63ee24e4-fccd-73f9-e063-b4200a0a0630",
+          "id": "63fc8e79-4c01-23de-e063-b4200a0a2356",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO MODLIŃSKA 58",
           "locality": "WARSZAWA BIAŁOŁĘKA",
           "address": "MODLIŃSKA 58",
           "phone": "+48 22 880 90 80",
-          "waitLabel": "Brak danych o czasie (254 os. w kolejce)",
+          "waitLabel": "Brak raportu czasu",
           "sortDays": null
         },
         {
-          "id": "63ee24e4-6ec9-73f9-e063-b4200a0a0630",
+          "id": "63fc8e78-bfb5-23de-e063-b4200a0a2356",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, GOSZCZYŃSKIEGO 1",
           "locality": "WARSZAWA MOKOTÓW",
           "address": "SEWERYNA GOSZCZYŃSKIEGO 1",
           "phone": "22 880 90 80",
-          "waitLabel": "Brak danych o czasie (460 os. w kolejce)",
+          "waitLabel": "Brak raportu czasu",
           "sortDays": null
         },
         {
-          "id": "63ee24e4-a24f-73f9-e063-b4200a0a0630",
+          "id": "63fc8e78-ed91-23de-e063-b4200a0a2356",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, PUŁAWSKA 455",
           "locality": "WARSZAWA",
           "address": "PUŁAWSKA 455",
           "phone": "22 880 90 80",
-          "waitLabel": "Brak danych o czasie (544 os. w kolejce)",
+          "waitLabel": "Brak raportu czasu",
           "sortDays": null
         },
         {
-          "id": "63ee24e4-6ecb-73f9-e063-b4200a0a0630",
+          "id": "63fc8e78-bfb7-23de-e063-b4200a0a2356",
           "provider": "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
           "place": "PRACOWNIA REZONANSU MAGNETYCZNEGO, 1 SIERPNIA",
           "locality": "WARSZAWA WŁOCHY",
           "address": "1 SIERPNIA 8",
           "phone": "22 880 90 80",
-          "waitLabel": "Brak danych o czasie (670 os. w kolejce)",
+          "waitLabel": "Brak raportu czasu",
           "sortDays": null
         }
       ]
